@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-condition */
 import { useEffect, useRef, useState } from "react";
-import { useMutation } from "convex/react";
-import { api } from "convex/_generated/api";
+import { useMutation } from "~/lib/api-client";
+import { api } from "@open-kyc/contracts";
 
 import { SwitchCamera } from "lucide-react";
-import { Button } from "../ui/button";
+import { Button } from "~/components/ui/button";
 import type { flowStates } from "./index";
-import type { Id } from "convex/_generated/dataModel";
+import type { Id } from "@open-kyc/contracts";
 
 
 
@@ -161,7 +161,7 @@ export function CameraFeed({ setFlow, title, flow, sessionId }: CameraFeedProps)
             const blob = await res.blob();
 
             // Generate upload URL
-            const uploadUrl = await generateUploadUrl();
+            const uploadUrl = await generateUploadUrl({sessionId});
 
             // Upload to Convex storage
             const uploadRes = await fetch(uploadUrl, {
@@ -169,10 +169,11 @@ export function CameraFeed({ setFlow, title, flow, sessionId }: CameraFeedProps)
                 headers: { "Content-Type": blob.type },
                 body: blob,
             });
+            if (!uploadRes.ok) throw new Error("Upload failed");
             const { storageId } = await uploadRes.json();
 
             // Update session based on flow
-            const imageFieldMap: Record<flowStates, keyof Omit<Parameters<typeof updateSession>[0]["updates"], "step">> = {
+            const imageFieldMap: Record<flowStates, keyof Omit<NonNullable<Parameters<typeof updateSession>[0]>["updates"], "step">> = {
                 frontSide: "front_image",
                 backSide: "back_image",
                 liveliness: "person_image",
@@ -266,7 +267,7 @@ export function CameraFeed({ setFlow, title, flow, sessionId }: CameraFeedProps)
                             <img src={screenshot} alt="Captured" className="w-full rounded-lg shadow-md" />
                             <Button
                                 className="absolute bottom-10 w-fit"
-                                isDisabled={uploading}
+                                isDisabled={uploading || !!error}
                                 intent="primary" onClick={handleContinue}>
                                 Continue
                             </Button>

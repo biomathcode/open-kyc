@@ -1,60 +1,61 @@
-import { createFileRoute, } from "@tanstack/react-router";
-import { convexQuery } from "@convex-dev/react-query";
-import { api } from "convex/_generated/api";
-import { Suspense } from "react";
-import QuestionnaireList from "~/components/QuestionnaireList";
-
-// TODO: Remove the New Link and instead use the dialog form pattern
-
-export const Route = createFileRoute("/_app/questionnaires/")({
-  loader: async ({ context: { queryClient } }) => {
-    await queryClient.ensureQueryData(
-      convexQuery(api.questionnaires.list, {})
-    );
-  },
-
-  pendingComponent: () => (
-    <div className="p-6 text-gray-500 animate-pulse">Loading questionnaires...</div>
-  ),
-
-  component: RouteComponent,
-});
-
-function RouteComponent() {
+import { useState } from 'react'
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
+import { api, useQuery, useMutation } from '~/lib/api-client'
+export const Route = createFileRoute('/_app/questionnaires/')({
+  component: Questionnaires,
+})
+function Questionnaires() {
+  const list = useQuery(api.questionnaires.list, {}),
+    create = useMutation(api.questionnaires.create),
+    remove = useMutation(api.questionnaires.remove),
+    navigate = useNavigate()
+  const [title, setTitle] = useState('')
   return (
-    <Suspense fallback={<QuestionnaireListSkeleton />}>
-      <div className="container mx-auto space-y-6">
-        <div className="flex justify-between items-center">
-          <h1 className="text-3xl font-bold">Questionnaires</h1>
+    <section className="space-y-6 max-w-3xl">
+      <h1 className="text-3xl font-semibold">Questionnaires</h1>
+      <form
+        className="flex gap-3"
+        onSubmit={async (e) => {
+          e.preventDefault()
+          const id = await create({ title })
+          await navigate({ to: '/questionnaires/$id', params: { id } })
+        }}
+      >
+        <input
+          aria-label="Questionnaire title"
+          className="border rounded p-2 flex-1"
+          required
+          placeholder="Questionnaire title"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+        <button className="bg-black text-white px-4 rounded">
+          Create questionnaire
+        </button>
+      </form>
+      {list?.map((q) => (
+        <div className="border rounded p-4 flex justify-between" key={q._id}>
+          <div>
+            <Link
+              className="font-medium underline"
+              to="/questionnaires/$id"
+              params={{ id: q._id }}
+            >
+              {q.title}
+            </Link>
+            <p>{q.isPublished ? 'Published' : 'Draft'}</p>
+          </div>
           <button
-            // to="/questionnaires/new"
-            className="bg-blue-600 text-white px-3 py-1.5 rounded hover:bg-blue-700"
+            onClick={() => {
+              if (confirm('Delete this questionnaire and responses?'))
+                void remove({ id: q._id })
+            }}
           >
-            + Create
+            Delete
           </button>
         </div>
-
-        <QuestionnaireList />
-      </div>
-    </Suspense>
-  );
-}
-
-function QuestionnaireListSkeleton() {
-  return (
-    <div className="space-y-4 animate-pulse p-4">
-      {Array.from({ length: 3 }).map((_, i) => (
-        <div
-          key={i}
-          className="border rounded-lg p-4 bg-gray-100 h-20 flex items-center justify-between"
-        >
-          <div className="space-y-2 w-3/4">
-            <div className="h-4 bg-gray-300 rounded w-1/3" />
-            <div className="h-3 bg-gray-200 rounded w-2/3" />
-          </div>
-          <div className="h-8 w-16 bg-gray-300 rounded" />
-        </div>
       ))}
-    </div>
-  );
+      {list?.length === 0 && <p>No questionnaires yet.</p>}
+    </section>
+  )
 }

@@ -2,14 +2,14 @@
 
 import { InfoIcon } from "lucide-react"
 import { useForm } from "@tanstack/react-form"
-import { useMutation } from "convex/react"
-import { api } from "convex/_generated/api"
+import { useMutation } from "~/lib/api-client"
+import { api } from "@open-kyc/contracts"
 import { country } from "./index"
 import type { AnyFieldApi } from "@tanstack/react-form";
 import type { flowStates } from "./index"
 
 import type { Key } from "react-aria-components"
-import type { Id } from "convex/_generated/dataModel"
+import type { Id } from "@open-kyc/contracts"
 import { Button } from "~/components/ui/button"
 import { Radio, RadioGroup } from "~/components/ui/radio"
 import { Select, SelectContent, SelectItem, SelectTrigger } from "~/components/ui/select"

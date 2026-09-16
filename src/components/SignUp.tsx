@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { Loader2, X } from 'lucide-react'
 import { toast } from 'sonner'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { Button } from '~/components/ui/button'
 import {
     Card,
@@ -26,7 +26,6 @@ export default function SignUp() {
     const [image, setImage] = useState<File | null>(null)
     const [imagePreview, setImagePreview] = useState<string | null>(null)
     const [loading, setLoading] = useState(false)
-    const navigate = useNavigate()
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0]
@@ -41,7 +40,9 @@ export default function SignUp() {
     }
 
     const handleSignUp = async () => {
-        const { data, error } = await authClient.signUp.email(
+        if (password !== passwordConfirmation) { toast.error("Passwords do not match"); return }
+        if (password.length < 12) { toast.error("Use at least 12 characters"); return }
+        await authClient.signUp.email(
             {
                 email,
                 password,
@@ -54,7 +55,7 @@ export default function SignUp() {
                 },
                 onSuccess: async () => {
                     setLoading(false)
-                    await navigate({ to: '/dashboard' })
+                    location.assign('/dashboard')
                 },
                 onError: async (ctx) => {
                     setLoading(false)
@@ -64,7 +65,7 @@ export default function SignUp() {
                 },
             },
         )
-        console.log({ data, error })
+
     }
 
     return (

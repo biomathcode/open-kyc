@@ -1,116 +1,96 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useMutation, useQuery } from "convex/react";
-import { useRef, useState } from "react";
-import { api } from "convex/_generated/api";
-import type { FormEvent } from "react";
-import type { Id } from 'convex/_generated/dataModel'
-import { Button } from "~/components/ui/button";
-
-export const Route = createFileRoute("/_app/documents")({
-    component: RouteComponent,
-});
-
-function RouteComponent() {
-    const [selectedFile, setSelectedFile] = useState<File | null>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
-
-    const documents = useQuery(api.documents.listDocuments);
-    const generateUploadUrl = useMutation(api.documents.generateUploadUrl);
-    const saveDocument = useMutation(api.documents.saveDocument);
-    // const getDocumentUrl = useQuery(api.documents.getDocumentUrl, { fileId:  });
-    const deleteDocument = useMutation(api.documents.deleteDocument);
-
-    // Upload Handler
-    async function handleUpload(e: FormEvent) {
-        e.preventDefault();
-        if (!selectedFile) return;
-
-        // 1️⃣ Generate an upload URL from Convex
-        const uploadUrl = await generateUploadUrl();
-
-        // 2️⃣ Upload file directly to Convex Storage
-        const res = await fetch(uploadUrl, {
-            method: "POST",
-            headers: { "Content-Type": selectedFile.type },
-            body: selectedFile,
-        });
-        const { storageId } = await res.json();
-
-        // 3️⃣ Save metadata to Convex DB
-        await saveDocument({
-            name: selectedFile.name,
-            fileId: storageId,
-        });
-
-        // Reset file input
-        setSelectedFile(null);
-        if (fileInputRef.current) fileInputRef.current.value = "";
+import { useState } from 'react'
+import { createFileRoute } from '@tanstack/react-router'
+import { api, useMutation, useQuery } from '~/lib/api-client'
+export const Route = createFileRoute('/_app/documents')({
+  component: Documents,
+})
+function Documents() {
+  const [term, setTerm] = useState(''),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState('')
+  const documents = useQuery(api.documents.listDocuments, { term }),
+    ticket = useMutation(api.documents.generateUploadUrl),
+    save = useMutation(api.documents.saveDocument),
+    remove = useMutation(api.documents.deleteDocument)
+  async function upload(file: File) {
+    setBusy(true)
+    setError('')
+    try {
+      const url = await ticket({})
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': file.type },
+        body: file,
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error)
+      await save({ fileId: result.storageId, name: file.name })
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Upload failed')
+    } finally {
+      setBusy(false)
     }
-    // Delete Handler
-    async function handleDelete(id: string, fileId: string | Id<"_storage">) {
-        if (!confirm("Are you sure you want to delete this document?")) return;
-        await deleteDocument({ id: (id as unknown) as Id<"documents">, fileId: (fileId as unknown) as Id<"_storage"> });
-    }
-
-    return (
-        <div className="container  ">
-            <div className="flex justify-between">
-                <h1 className="text-2xl font-semibold">Documents</h1>
-                <form onSubmit={handleUpload} className="flex gap-3 items-center">
-                    <input
-                        type="file"
-                        ref={fileInputRef}
-                        onChange={(e) => setSelectedFile(e.target.files?.[0] ?? null)}
-                    />
-                    <Button type="submit" isDisabled={!selectedFile}>
-                        Upload
-                    </Button>
-                </form>
+  }
+  return (
+    <section className="space-y-6 max-w-5xl">
+      <h1 className="text-3xl font-semibold">Documents</h1>
+      <p className="text-neutral-500">
+        Collect and manage PDFs and images. Documents are stored privately with
+        your configured storage provider.
+      </p>
+      <div className="flex flex-wrap gap-4">
+        <input
+          aria-label="Search documents"
+          className="border rounded px-3 py-2"
+          placeholder="Search by filename"
+          value={term}
+          onChange={(e) => setTerm(e.target.value)}
+        />
+        <label className="border rounded p-2">
+          Upload document{' '}
+          <input
+            aria-label="Upload document"
+            type="file"
+            accept="application/pdf,image/jpeg,image/png,image/webp"
+            disabled={busy}
+            onChange={(e) => {
+              const file = e.target.files?.[0]
+              if (file) void upload(file)
+              e.target.value = ''
+            }}
+          />
+        </label>
+      </div>
+      {busy && <p>Uploading…</p>}
+      {error && <p role="alert">{error}</p>}
+      <div className="divide-y border rounded-xl">
+        {documents?.map((d) => (
+          <article
+            className="p-4 flex justify-between items-center gap-4"
+            key={d._id}
+          >
+            <div>
+              <a href={d.url} className="font-medium underline">
+                {d.name}
+              </a>
+              <p className="text-xs text-neutral-500">
+                Collected · {new Date(d.createdAt).toLocaleString()}
+              </p>
             </div>
-
-
-
-
-            {/* List Documents */}
-            <div className="space-y-2 flex flex-col gap-2 mt-4">
-                {!documents?.length && (
-                    <div className="text-muted-foreground">
-                        No documents uploaded yet.
-                    </div>
-                )}
-
-                {documents?.map((doc) => (
-                    <div
-                        key={doc._id}
-                        className="flex justify-between items-center border rounded-md p-3"
-                    >
-                        <div>
-                            <p className="font-medium">{doc.name}</p>
-                            <p className="text-xs text-muted-foreground">
-                                {new Date(doc.createdAt).toLocaleString()}
-                            </p>
-                            {doc.url && (
-                                <img
-                                    src={doc.url}
-                                    alt={doc.name}
-                                    className="max-w-full max-h-40 object-contain rounded"
-                                />
-                            )}
-                        </div>
-                        <div className="flex gap-2">
-
-                            <Button
-                                type="button"
-                                intent="danger"
-                                size="sm"
-                                onClick={() => handleDelete(doc._id, doc.fileId)}
-                            >
-                                Delete
-                            </Button>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </div>
-    );
+            <button
+              className="text-red-700"
+              onClick={() => {
+                if (confirm(`Delete ${d.name}?`)) void remove({ id: d._id })
+              }}
+            >
+              Delete
+            </button>
+          </article>
+        ))}
+        {documents?.length === 0 && (
+          <p className="p-8 text-neutral-500">No documents found.</p>
+        )}
+      </div>
+    </section>
+  )
 }

@@ -1,7 +1,7 @@
-import { Avatar } from "../ui/avatar";
-import { Label } from "../ui/field";
-import { Link } from "../ui/link";
-// import { SidebarLabel } from "../ui/sidebar";
+import { Avatar } from "~/components/ui/avatar";
+import { Label } from "~/components/ui/field";
+import { Link } from "~/components/ui/link";
+// import { SidebarLabel } from "~/components/ui/sidebar";
 
 function Navbar() {
     return (

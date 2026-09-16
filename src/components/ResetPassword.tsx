@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
-import { redirect, useSearch } from '@tanstack/react-router'
+
 import { Button } from '~/components/ui/button'
 import {
     Card,
@@ -18,8 +18,7 @@ export default function ResetPassword() {
     const [password, setPassword] = useState('')
     const [confirmPassword, setConfirmPassword] = useState('')
     const [loading, setLoading] = useState(false)
-    const searchParams = useSearch({ strict: false })
-    const token: string | undefined = (searchParams as any).token
+    const token = new URLSearchParams(window.location.search).get('token') || undefined
 
     const handleResetPassword = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -41,7 +40,7 @@ export default function ResetPassword() {
                 },
                 onSuccess: () => {
                     setLoading(false)
-                    redirect({ to: '/' })
+                    location.assign('/sign-in')
                 },
                 onError: (ctx) => {
                     setLoading(false)

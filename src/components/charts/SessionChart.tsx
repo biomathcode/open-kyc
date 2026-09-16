@@ -1,7 +1,7 @@
 
 import { format } from "date-fns"
 import { useMemo } from "react"
-import type { Doc } from "convex/_generated/dataModel"
+import type { Doc } from "@open-kyc/contracts"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card"
 import { LineChart } from "~/components/ui/line-chart"
 

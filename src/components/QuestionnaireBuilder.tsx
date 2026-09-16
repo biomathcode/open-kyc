@@ -1,11 +1,11 @@
-import { useMutation } from "convex/react";
-import { api } from "convex/_generated/api";
+import { useMutation } from "~/lib/api-client";
+import { api } from "@open-kyc/contracts";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { QuestionItem } from "./QuestionItem";
-import { Input } from "./ui/input";
-import { Textarea } from "./ui/textarea";
-import { Button } from "./ui/button";
+import { Input } from "~/components/ui/input";
+import { Textarea } from "~/components/ui/textarea";
+import { Button } from "~/components/ui/button";
 
 export default function QuestionnaireBuilder({ initialData }: { initialData?: any }) {
     const createQuestionnaire = useMutation(api.questionnaires.create);

@@ -1,9 +1,9 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { Toaster } from 'sonner'
-import { convexQuery } from '@convex-dev/react-query'
+import { apiQuery } from '~/lib/api-client'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTransition } from 'react'
-import { api } from 'convex/_generated/api'
+import { api } from '@open-kyc/contracts'
 
 import {
     AppContainer,
@@ -42,7 +42,7 @@ function ServerComponent() {
 }
 
 function Header() {
-    const user = useSuspenseQuery(convexQuery(api.auth.getCurrentUser, {}))
+    const user = useSuspenseQuery(apiQuery(api.auth.getCurrentUser, {}))
     const navigate = useNavigate()
 
     const handleSignOut = async () => {

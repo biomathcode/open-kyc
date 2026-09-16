@@ -1,14 +1,14 @@
-import { useMutation } from "convex/react";
+import { useMutation } from "~/lib/api-client";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { convexQuery } from "@convex-dev/react-query";
+import { apiQuery } from "~/lib/api-client";
 import { Link } from "@tanstack/react-router";
-import { api } from "convex/_generated/api";
-import { Button } from "./ui/button";
+import { api } from "@open-kyc/contracts";
+import { Button } from "~/components/ui/button";
 
 export default function QuestionnaireList() {
     // ✅ Suspense query instead of useQuery
     const { data: questionnaires } = useSuspenseQuery(
-        convexQuery(api.questionnaires.list, {})
+        apiQuery(api.questionnaires.list, {})
     );
 
     const deleteQuestionnaire = useMutation(api.questionnaires.remove);

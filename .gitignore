@@ -28,3 +28,7 @@ app.config.timestamp_*.js
 
 # Local Netlify folder
 .netlify
+
+/data/
+/backups/
+*.tsbuildinfo

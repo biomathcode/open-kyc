@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-condition */
 import { useEffect, useRef } from "react";
-import { useMutation } from "convex/react";
-import { api } from "convex/_generated/api";
-import type { Id } from "convex/_generated/dataModel";
+import { useMutation } from "~/lib/api-client";
+import { api } from "@open-kyc/contracts";
+import type { Id } from "@open-kyc/contracts";
 
 type Session = {
     userAgent?: string;

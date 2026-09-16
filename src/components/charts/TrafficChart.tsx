@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-condition */
 
 import { useMemo } from "react";
-import type { Doc } from "convex/_generated/dataModel"
+import type { Doc } from "@open-kyc/contracts"
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card"
 import { PieChart } from "~/components/ui/pie-chart"

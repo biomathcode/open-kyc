@@ -1,11 +1,11 @@
 'use client'
 
 import { Outlet, createFileRoute, useNavigate } from '@tanstack/react-router'
-import { convexQuery } from '@convex-dev/react-query'
+import { apiQuery } from '~/lib/api-client'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTransition } from 'react'
 
-import { api } from '../../../convex/_generated/api'
+import { api } from '@open-kyc/contracts'
 import { ModeToggle } from '~/components/mode-toggle'
 import {
     AppContainer,
@@ -46,7 +46,7 @@ function ClientOnlyComponent() {
 }
 
 function Header() {
-    const user = useSuspenseQuery(convexQuery(api.auth.getCurrentUser, {}))
+    const user = useSuspenseQuery(apiQuery(api.auth.getCurrentUser, {}))
     const navigate = useNavigate()
 
     const handleSignOut = async () => {

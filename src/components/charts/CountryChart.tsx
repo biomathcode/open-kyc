@@ -2,7 +2,7 @@
 "use client"
 
 import { useMemo } from "react"
-import type { Doc } from "convex/_generated/dataModel"
+import type { Doc } from "@open-kyc/contracts"
 import { BarList } from "~/components/ui/bar-list"
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card"

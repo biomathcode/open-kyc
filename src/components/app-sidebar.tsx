@@ -1,6 +1,6 @@
 "use client"
 
-import { convexQuery } from "@convex-dev/react-query"
+import { apiQuery } from "~/lib/api-client"
 import { ChevronUpDownIcon } from "@heroicons/react/24/outline"
 import {
     ArrowRightStartOnRectangleIcon,
@@ -10,7 +10,7 @@ import {
 } from "@heroicons/react/24/solid"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
-import { api } from "convex/_generated/api"
+import { api } from "@open-kyc/contracts"
 import {
     BanIcon, BookOpenIcon, ChartPieIcon, IdCardIcon, ListTodoIcon, LucideHome, ReceiptIcon, ScanFaceIcon, Settings2Icon,
     ShieldAlert,
@@ -156,7 +156,7 @@ export const NavItem: Array<NavItemType> = [
 ]
 
 export default function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
-    const user = useSuspenseQuery(convexQuery(api.auth.getCurrentUser, {}))
+    const user = useSuspenseQuery(apiQuery(api.auth.getCurrentUser, {}))
 
     const navigate = useNavigate()
 

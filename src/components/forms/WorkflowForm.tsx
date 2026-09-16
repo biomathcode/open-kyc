@@ -1,10 +1,10 @@
 
 import { useForm } from "@tanstack/react-form";
-import { useMutation } from "convex/react";
+import { useMutation } from "~/lib/api-client";
 import { v4 as uuid } from "uuid";
 
 import { Form } from "react-aria-components";
-import { api } from "convex/_generated/api";
+import { api } from "@open-kyc/contracts";
 import {
     Button,
 } from "~/components/ui/button";

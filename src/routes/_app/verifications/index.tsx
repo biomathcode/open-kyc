@@ -3,12 +3,12 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { EllipsisVerticalIcon } from "@heroicons/react/24/outline"
 import { use, useMemo } from "react"
 import { Autocomplete, AutocompleteStateContext, useFilter } from "react-aria-components"
-import { api } from 'convex/_generated/api'
-import { convexQuery, useConvexMutation } from '@convex-dev/react-query'
+import { api } from '@open-kyc/contracts'
+import { apiQuery, useApiMutation } from '~/lib/api-client'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
-import type { Doc } from 'convex/_generated/dataModel'
+import type { Doc } from '@open-kyc/contracts'
 
 
 import { Button } from '~/components/ui/button'
@@ -36,7 +36,7 @@ export function VerificationTable({ sessions }: { sessions: Array<Doc<'sessions'
 
   const navigate = useNavigate();
 
-  const deleteSession = useConvexMutation(api.sessions.deleteSession);
+  const deleteSession = useApiMutation(api.sessions.deleteSession);
 
 
   return (
@@ -71,7 +71,7 @@ export function VerificationTable({ sessions }: { sessions: Array<Doc<'sessions'
                   className=" cursor-pointer"
 
                   onClick={() => {
-                    const url = `${window.location.origin}/sessions/${item._id}`;
+                    const url = `${window.location.origin}/sessions/${item._id}?token=${item.publicToken}`;
 
                     navigator.clipboard.writeText(url)
                       .then(() => {
@@ -163,7 +163,7 @@ function AutocompleteHighlight({ children }: { children: string }) {
 export const Route = createFileRoute('/_app/verifications/')({
   component: RouteComponent,
   loader: async ({ context: { queryClient } }) => {
-    await queryClient.ensureQueryData(convexQuery(api.sessions.getSessions, {}))
+    await queryClient.ensureQueryData(apiQuery(api.sessions.getSessions, {}))
   },
   pendingComponent: () => (<div>Loading...</div>),
 
@@ -173,7 +173,7 @@ export const Route = createFileRoute('/_app/verifications/')({
 
 
 function RouteComponent() {
-  const { data } = useSuspenseQuery(convexQuery(api.sessions.getSessions, {}));
+  const { data } = useSuspenseQuery(apiQuery(api.sessions.getSessions, {}));
   return <div>
     <div className="flex justify-between  items-center pb-4 px-2">
       <div className="text-xl font-semibold">

@@ -1,15 +1,15 @@
+# Current release scope
 
-- [x] Show active State in Router
-- [x] Add Auth
-- [x] Image Upload, document upload
-- [x] List Documents
-- [ ] Add Analytics 
-- [ ] Add Customization options as well
-- [ ] Data segregation by authed_user
-- [ ] Update Readme With the Inspiration, vision, how it works 
-- [ ] Add Autumn track features
-- [ ] Deploy the application on cloudflare as well 
-- [ ] Add Document Search 
-- [ ] Add Customize options -> App Public Name, Privacy Policy url, logo, 
-
-
+- [x] PostgreSQL and Drizzle persistence
+- [x] Redis live updates, rate limiting and expiring upload tickets
+- [x] Tenant-scoped access to application data and documents
+- [x] Local, AWS S3, Google Cloud Storage and Cloudflare R2 document storage adapters
+- [x] Public PDF/image collection with expiring secret links
+- [x] Analytics, branding, blocklist and manual review
+- [x] Questionnaires, publication and responses
+- [x] API keys, REST endpoints, signed webhook delivery and optional SMTP
+- [x] Self-hosted Docker Compose package and custom-domain instructions
+- [ ] Configure and verify the user's actual cloud bucket credentials
+- [ ] Deploy to a remote server once a target is provided
+- [ ] Import live Convex data once an export and ownership mapping are provided
+- Deferred by user: RabbitMQ document workers, OCR and automatic document processing

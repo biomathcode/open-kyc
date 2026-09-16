@@ -1,187 +1,79 @@
-## OpenKYC
-![OpenKYC logo](./public/logo.png)
+# OpenKYC
 
-Build for the Tanstack Start [Hackathon](https://www.convex.dev/hackathons/tanstack)
+OpenKYC is a self-hosted application for document collection and manual identity review. Operators create workflows, share private collection links, and review submitted documents from a tenant-scoped dashboard.
 
-KYC platform powered by Convex, tanstack start, [react-aria](http://intentui.com/), netlify, cloudflare, better-auth, autumn, gemini. 
+The system uses a React/TanStack Router frontend, an Express API, PostgreSQL with Drizzle, Redis, and private file storage. Docker Compose runs the application and its dependencies on a single server.
 
+## Start locally
 
-![OpenKYC ShowCase](./public/showcase.png)
+Requires Node.js 22+ and Docker Compose v2.
 
+```sh
+git clone https://github.com/biomathcode/open-kyc.git
+cd open-kyc
+npm ci
+npm run selfhost:init
+docker compose up -d --build
+```
 
+Open [localhost:3000](http://localhost:3000), create an account, create an **active workflow**, and create a verification session. Share the generated secret collection link. Subjects upload PDFs or images, then submit them for manual review.
 
-![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/biomathcode/open-kyc?utm_source=oss&utm_medium=github&utm_campaign=biomathcode%2Fopen-kyc&labelColor=171717&color=FF570A&link=https%3A%2F%2Fcoderabbit.ai&label=CodeRabbit+Reviews)
+`selfhost:init` creates `.env` with random credentials and does not overwrite existing settings. PostgreSQL and Redis are private to the Docker network. The web app binds to loopback by default. The app, migrations, and persistent storage are included in Compose.
 
+## Included
 
+- PostgreSQL/Drizzle persistence with tenant-scoped queries and versioned migrations.
+- Better Auth email/password, optional SMTP magic links and password reset.
+- Workflow creation, editing, activation, archival, and session creation.
+- Expiring, secret-token document collection links; PDF/JPEG/PNG/WebP uploads up to 20 MB, 20 documents per session.
+- Private document downloads, filename search, deletion, and manual review with audit history.
+- Local disk, **AWS S3**, **Google Cloud Storage**, and **Cloudflare R2** storage adapters.
+- Redis upload tickets, API rate limits, and tenant-scoped live dashboard updates.
+- Dashboard analytics, blocklist signals, public branding and privacy policy.
+- Questionnaire authoring, publication, public responses, and response review.
+- Developer API keys, REST endpoints, signed webhook events with retry and delivery status.
+- Optional SMTP notifications and Firecrawl background search.
+- npm workspaces: shared UI in `packages/ui`, contracts in `packages/contracts`.
 
-### Deployment
+**Scope:** Collected documents require manual review. OCR, face matching, automated identity/AML decisions, malware scanning, and RabbitMQ document workers are not implemented. Billing displays self-hosted usage; there is no hosted subscription requirement.
 
-- `npx convex dev`
-- `npx convex deploy`
+The frontend is now a Vite/TanStack Router SPA served by the Node API. This removes the former Convex/Netlify deployment coupling; server rendering of the marketing page is not included.
 
-### Environment Variables
+## Documentation
 
-- `CONVEX_DEPLOYMENT`
-- `VITE_CONVEX_URL`
-- `VITE_CONVEX_SITE_URL`
-- `BASE_URL`
-- `GITHUB_CLIENT_ID`
-- `GITHUB_CLIENT_SECRET`
-- `SITE_URL`
-- `FIRECRAWL_API_KEY`
-- `SENTRY_AUTH_TOKEN`
-- `BETTER_AUTH_SECRET`
-- `RESEND_API_KEY`
-- `GEMINI_API_KEY`
-- `AUTUMN_SECRET_KEY`
+- [System architecture, data model, and collection flow](docs/system.md)
+- [Deployment, backups, custom domain and HTTPS](docs/self-hosting.md)
+- [Storage provider configuration](docs/storage.md)
+- [Developer API and webhook protocol](docs/api.md)
+- [Import existing Convex data](docs/migration.md)
+- [Original project README and v2 plan](docs/legacy-readme.md)
 
+## Development and verification
 
+After installing dependencies and initializing `.env`, start PostgreSQL and Redis, apply migrations, and run the development servers:
 
-### Features
+```sh
+# Exposes development database ports only on loopback.
+docker compose -f compose.yaml -f compose.dev.yaml up -d postgres redis
+npm run db:migrate
+npm run dev
+```
 
-- Dashboard
-- Verifications
-- Analytics
-- Workflows
-- Customization
-- Questionnairs
-- Blocklist
-  
-- Manual Checks 
-- Settings
+Vite serves the frontend at `http://localhost:3000` and proxies `/api` to the Node API at `http://localhost:3001`. Stop the Compose app with `docker compose stop app` before using the same port for Vite. The generated `.env` uses loopback database URLs for host development; Compose overrides these with internal service addresses.
 
+Run checks in a separate terminal:
 
-## Convex Workflows
+```sh
+npm run build
+npm test
+# Against a running development deployment (localhost:3000 by default):
+npm run test:integration
+npx playwright install chromium
+npm run test:e2e
+# Against the development database and configured storage:
+npx tsx tests/migration.ts
+```
 
-* Background check powered by firecrawl 
-* Id verification powered by gemini 
+`npm run build` creates the production frontend and checks TypeScript. `npm test` runs access-control and storage unit tests. API integration tests exercise tenant isolation, uploads, submission, review, API keys, and public questionnaires; browser tests cover collection/review and workflow/questionnaire authoring. Set `TEST_BASE_URL` to test another development deployment.
 
-user uploads documents -> status -> complete -> workflow -> extract data -> for Background Check 
-
-
-## How it works 
-
-user will create custom workflow, workflows include age verification, address verification, etc, 
-then for verification users you can create custom session with workflow types, this session can be expired of live forever, one session can only collect information about one individual only. 
-
-
-
-
-
-## Netflify deploy -> 
-[DEMO URL](https://open-kyc.netlify.app)
-
-
-
-## Cloudflare  -> 
-
-[DEMO_URL](https://tanstack-start-app.sharma-pratik2016.workers.dev)
-
-
----
-
-# 🛠️ Tech Stack
-
-## **Frontend**
-
-| Technology                            | Version        | Purpose                          |
-| ------------------------------------- | -------------- | -------------------------------- |
-| React                                 | 19.1.1         | Core UI framework                |
-| React DOM                             | 19.1.1         | DOM renderer                     |
-| TanStack Start                        | 1.132.2        | Full-stack React framework (SSR) |
-| TanStack Router                       | 1.132.2        | File-based routing               |
-| TanStack React Query                  | 5.90.7         | Data fetching / caching          |
-| TanStack React Form                   | 1.23.8         | Form handling                    |
-| TanStack Table                        | 8.21.3         | Data tables                      |
-| Tailwind CSS v4                       | 4.1.13         | Styling                          |
-| shadcn/ui (via tailwind + react-aria) | Latest         | UI components                    |
-| React Aria Components                 | 1.13.0         | Accessible UI primitives         |
-| Lucide React                          | 0.552.0        | Icons                            |
-| Motion                                | 12.23.24       | Animations                       |
-| Recharts                              | 3.4.1          | Charts                           |
-| React Markdown                        | 10.1.0         | Render Markdown                  |
-| Input OTP                             | 1.4.2          | OTP UI input                     |
-| QR-Code / React-QR-Code               | 1.5.4 / 2.0.18 | QR generation                    |
-| Class Variance Authority              | 0.7.1          | Component variants               |
-| Tailwind Merge                        | 3.4.0          | Class merging                    |
-| Tailwind Variants                     | 3.1.1          | Variant utilities                |
-| Tailwindcss React Aria Components     | 2.0.1          | Theme for RAC                    |
-| Culori                                | 4.0.2          | Color utilities                  |
----
-
-## **Backend**
-
-| Technology         | Purpose                          |
-| ------------------ | -------------------------------- |
-| Convex             | Primary backend (DB + functions) |
-| Convex Crons       | Scheduled jobs                   |
-| Convex Workflows   | Workflow orchestration           |
-| Convex Workpool    | Distributed batch processing     |
-| Convex Migrations  | Schema migration toolkit         |
-| Convex Better Auth | Authentication                   |
-| Better Auth        | Additional auth utilities        |
-| Autumn / atmn      | Subscription billing (Stripe)    |
-| Firecrawl          | Site crawling                    |
-| UUID               | ID generation                    |
-| Zod + Zod-to-JSON  | Schema + validation              |
-
----
-
-## **External APIs**
-
-| Service             | Use Case                 | Cost          |
-| ------------------- | ------------------------ | ------------- |
-| Firecrawl           | Crawling / SERP scraping | Job-based     |
-| Google GenAI        | AI models                | Usage-based   |
-| Stripe (via Autumn) | Payments                 | Standard fees |
-
----
-
-## **Infrastructure**
-
-| Layer           | Technology         |
-| --------------- | ------------------ |
-| Hosting         | Cloudflare Workers |
-| Backend Runtime | Convex Functions   |
-| Storage         | Convex Storage     |
-| Error Tracking  | Sentry             |
-
----
-
-## **Development**
-
-| Tool              | Purpose                    |
-| ----------------- | -------------------------- |
-| pnpm              | Package manager            |
-| TypeScript        | Type safety                |
-| Vitest            | Testing                    |
-| Vite              | Build tool                 |
-| Wrangler          | Cloudflare dev/preview     |
-| ESLint + Prettier | Code quality               |
-| Concurrently      | Run multiple dev processes |
-
----
-
-
-
-### References
-- https://github.com/mikecann/port-geo-christmas-lights-cruise/tree/the-video-release
-- https://convex-better-auth.netlify.app/framework-guides/tanstack-start
-  
-- https://github.com/firecrawl/firecrawl/tree/main/examples
-- https://github.com/ericciarla/trendFinder
-- https://github.com/tanstack/router/tree/main/examples
-- https://github.com/get-convex/better-auth/tree/main/examples/tanstack
-- https://github.com/abhik-99/Liveness-Detection
-- https://modal.com/docs/examples/doc_ocr_jobs
-
-
-### FAQ
-
-<details>
-  <summary><b>Why Open Source?</b></summary>
-  <p>
-    People keep asking me why open sourced this project because I wanted to use 
-    <a href="https://www.coderabbit.ai" target="_blank">Coderabbit</a>
-  </p>
-</details>
+Cloud provider tests use mocked SDK clients. Testing against your real buckets requires their credentials. API/browser integration tests create test accounts and fixtures; run them on a development deployment. The migration test checks explicit ownership, read-only validation, and repeatable imports.

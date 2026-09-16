@@ -9,34 +9,48 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SignUpRouteImport } from './routes/sign-up'
-import { Route as SignInRouteImport } from './routes/sign-in'
-import { Route as AuthRouteImport } from './routes/_auth'
-import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SessionsSessionidRouteImport } from './routes/sessions/$sessionid'
-import { Route as AuthServerRouteImport } from './routes/_auth/server'
-import { Route as AuthClientOnlyRouteImport } from './routes/_auth/client-only'
-import { Route as AppWorkflowRouteImport } from './routes/_app/workflow'
-import { Route as AppSettingsRouteImport } from './routes/_app/settings'
-import { Route as AppDocumentsRouteImport } from './routes/_app/documents'
-import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
-import { Route as AppCustomizationRouteImport } from './routes/_app/customization'
-import { Route as AppBlocklistRouteImport } from './routes/_app/blocklist'
-import { Route as AppBillingRouteImport } from './routes/_app/billing'
-import { Route as AppBackgroundsearchRouteImport } from './routes/_app/backgroundsearch'
-import { Route as AppAnalyticsRouteImport } from './routes/_app/analytics'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as AppAmlRouteImport } from './routes/_app/aml'
-import { Route as AppVerificationsIndexRouteImport } from './routes/_app/verifications/index'
-import { Route as AppQuestionnairesIndexRouteImport } from './routes/_app/questionnaires/index'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as AppVerificationsIdRouteImport } from './routes/_app/verifications/$id'
-import { Route as AppQuestionnairesIdRouteImport } from './routes/_app/questionnaires/$id'
+import { Route as AppAnalyticsRouteImport } from './routes/_app/analytics'
+import { Route as AppBackgroundsearchRouteImport } from './routes/_app/backgroundsearch'
+import { Route as AppBillingRouteImport } from './routes/_app/billing'
+import { Route as AppBlocklistRouteImport } from './routes/_app/blocklist'
+import { Route as AppCustomizationRouteImport } from './routes/_app/customization'
+import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as AppDocumentsRouteImport } from './routes/_app/documents'
+import { Route as AppSettingsRouteImport } from './routes/_app/settings'
+import { Route as AppWorkflowRouteImport } from './routes/_app/workflow'
+import { Route as AuthClientOnlyRouteImport } from './routes/_auth/client-only'
+import { Route as AuthServerRouteImport } from './routes/_auth/server'
+import { Route as FormsTokenRouteImport } from './routes/forms/$token'
+import { Route as SessionsSessionidRouteImport } from './routes/sessions/$sessionid'
 import { Route as AppAnalysisIdRouteImport } from './routes/_app/analysis.$id'
+import { Route as AppQuestionnairesIndexRouteImport } from './routes/_app/questionnaires/index'
+import { Route as AppQuestionnairesIdRouteImport } from './routes/_app/questionnaires/$id'
+import { Route as AppVerificationsIndexRouteImport } from './routes/_app/verifications/index'
+import { Route as AppVerificationsIdRouteImport } from './routes/_app/verifications/$id'
 
-const SignUpRoute = SignUpRouteImport.update({
-  id: '/sign-up',
-  path: '/sign-up',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignInRoute = SignInRouteImport.update({
@@ -44,72 +58,14 @@ const SignInRoute = SignInRouteImport.update({
   path: '/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/_auth',
+const SignUpRoute = SignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppRoute = AppRouteImport.update({
-  id: '/_app',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SessionsSessionidRoute = SessionsSessionidRouteImport.update({
-  id: '/sessions/$sessionid',
-  path: '/sessions/$sessionid',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthServerRoute = AuthServerRouteImport.update({
-  id: '/server',
-  path: '/server',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthClientOnlyRoute = AuthClientOnlyRouteImport.update({
-  id: '/client-only',
-  path: '/client-only',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AppWorkflowRoute = AppWorkflowRouteImport.update({
-  id: '/workflow',
-  path: '/workflow',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSettingsRoute = AppSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDocumentsRoute = AppDocumentsRouteImport.update({
-  id: '/documents',
-  path: '/documents',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDashboardRoute = AppDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCustomizationRoute = AppCustomizationRouteImport.update({
-  id: '/customization',
-  path: '/customization',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppBlocklistRoute = AppBlocklistRouteImport.update({
-  id: '/blocklist',
-  path: '/blocklist',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppBillingRoute = AppBillingRouteImport.update({
-  id: '/billing',
-  path: '/billing',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppBackgroundsearchRoute = AppBackgroundsearchRouteImport.update({
-  id: '/backgroundsearch',
-  path: '/backgroundsearch',
+const AppAmlRoute = AppAmlRouteImport.update({
+  id: '/aml',
+  path: '/aml',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAnalyticsRoute = AppAnalyticsRouteImport.update({
@@ -117,14 +73,69 @@ const AppAnalyticsRoute = AppAnalyticsRouteImport.update({
   path: '/analytics',
   getParentRoute: () => AppRoute,
 } as any)
-const AppAmlRoute = AppAmlRouteImport.update({
-  id: '/aml',
-  path: '/aml',
+const AppBackgroundsearchRoute = AppBackgroundsearchRouteImport.update({
+  id: '/backgroundsearch',
+  path: '/backgroundsearch',
   getParentRoute: () => AppRoute,
 } as any)
-const AppVerificationsIndexRoute = AppVerificationsIndexRouteImport.update({
-  id: '/verifications/',
-  path: '/verifications/',
+const AppBillingRoute = AppBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppBlocklistRoute = AppBlocklistRouteImport.update({
+  id: '/blocklist',
+  path: '/blocklist',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCustomizationRoute = AppCustomizationRouteImport.update({
+  id: '/customization',
+  path: '/customization',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDocumentsRoute = AppDocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWorkflowRoute = AppWorkflowRouteImport.update({
+  id: '/workflow',
+  path: '/workflow',
+  getParentRoute: () => AppRoute,
+} as any)
+const AuthClientOnlyRoute = AuthClientOnlyRouteImport.update({
+  id: '/client-only',
+  path: '/client-only',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthServerRoute = AuthServerRouteImport.update({
+  id: '/server',
+  path: '/server',
+  getParentRoute: () => AuthRoute,
+} as any)
+const FormsTokenRoute = FormsTokenRouteImport.update({
+  id: '/forms/$token',
+  path: '/forms/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SessionsSessionidRoute = SessionsSessionidRouteImport.update({
+  id: '/sessions/$sessionid',
+  path: '/sessions/$sessionid',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppAnalysisIdRoute = AppAnalysisIdRouteImport.update({
+  id: '/analysis/$id',
+  path: '/analysis/$id',
   getParentRoute: () => AppRoute,
 } as any)
 const AppQuestionnairesIndexRoute = AppQuestionnairesIndexRouteImport.update({
@@ -132,29 +143,25 @@ const AppQuestionnairesIndexRoute = AppQuestionnairesIndexRouteImport.update({
   path: '/questionnaires/',
   getParentRoute: () => AppRoute,
 } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport,
+const AppQuestionnairesIdRoute = AppQuestionnairesIdRouteImport.update({
+  id: '/questionnaires/$id',
+  path: '/questionnaires/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppVerificationsIndexRoute = AppVerificationsIndexRouteImport.update({
+  id: '/verifications/',
+  path: '/verifications/',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppVerificationsIdRoute = AppVerificationsIdRouteImport.update({
   id: '/verifications/$id',
   path: '/verifications/$id',
   getParentRoute: () => AppRoute,
 } as any)
-const AppQuestionnairesIdRoute = AppQuestionnairesIdRouteImport.update({
-  id: '/questionnaires/$id',
-  path: '/questionnaires/$id',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppAnalysisIdRoute = AppAnalysisIdRouteImport.update({
-  id: '/analysis/$id',
-  path: '/analysis/$id',
-  getParentRoute: () => AppRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/aml': typeof AppAmlRoute
@@ -169,16 +176,17 @@ export interface FileRoutesByFullPath {
   '/workflow': typeof AppWorkflowRoute
   '/client-only': typeof AuthClientOnlyRoute
   '/server': typeof AuthServerRoute
+  '/forms/$token': typeof FormsTokenRoute
   '/sessions/$sessionid': typeof SessionsSessionidRoute
   '/analysis/$id': typeof AppAnalysisIdRoute
   '/questionnaires/$id': typeof AppQuestionnairesIdRoute
   '/verifications/$id': typeof AppVerificationsIdRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
-  '/questionnaires': typeof AppQuestionnairesIndexRoute
-  '/verifications': typeof AppVerificationsIndexRoute
+  '/questionnaires/': typeof AppQuestionnairesIndexRoute
+  '/verifications/': typeof AppVerificationsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/aml': typeof AppAmlRoute
@@ -193,11 +201,11 @@ export interface FileRoutesByTo {
   '/workflow': typeof AppWorkflowRoute
   '/client-only': typeof AuthClientOnlyRoute
   '/server': typeof AuthServerRoute
+  '/forms/$token': typeof FormsTokenRoute
   '/sessions/$sessionid': typeof SessionsSessionidRoute
   '/analysis/$id': typeof AppAnalysisIdRoute
   '/questionnaires/$id': typeof AppQuestionnairesIdRoute
   '/verifications/$id': typeof AppVerificationsIdRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/questionnaires': typeof AppQuestionnairesIndexRoute
   '/verifications': typeof AppVerificationsIndexRoute
 }
@@ -206,6 +214,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
   '/_auth': typeof AuthRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/_app/aml': typeof AppAmlRoute
@@ -220,11 +229,11 @@ export interface FileRoutesById {
   '/_app/workflow': typeof AppWorkflowRoute
   '/_auth/client-only': typeof AuthClientOnlyRoute
   '/_auth/server': typeof AuthServerRoute
+  '/forms/$token': typeof FormsTokenRoute
   '/sessions/$sessionid': typeof SessionsSessionidRoute
   '/_app/analysis/$id': typeof AppAnalysisIdRoute
   '/_app/questionnaires/$id': typeof AppQuestionnairesIdRoute
   '/_app/verifications/$id': typeof AppVerificationsIdRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/_app/questionnaires/': typeof AppQuestionnairesIndexRoute
   '/_app/verifications/': typeof AppVerificationsIndexRoute
 }
@@ -232,6 +241,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/reset-password'
     | '/sign-in'
     | '/sign-up'
     | '/aml'
@@ -246,16 +256,17 @@ export interface FileRouteTypes {
     | '/workflow'
     | '/client-only'
     | '/server'
+    | '/forms/$token'
     | '/sessions/$sessionid'
     | '/analysis/$id'
     | '/questionnaires/$id'
     | '/verifications/$id'
-    | '/api/auth/$'
-    | '/questionnaires'
-    | '/verifications'
+    | '/questionnaires/'
+    | '/verifications/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/reset-password'
     | '/sign-in'
     | '/sign-up'
     | '/aml'
@@ -270,11 +281,11 @@ export interface FileRouteTypes {
     | '/workflow'
     | '/client-only'
     | '/server'
+    | '/forms/$token'
     | '/sessions/$sessionid'
     | '/analysis/$id'
     | '/questionnaires/$id'
     | '/verifications/$id'
-    | '/api/auth/$'
     | '/questionnaires'
     | '/verifications'
   id:
@@ -282,6 +293,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_app'
     | '/_auth'
+    | '/reset-password'
     | '/sign-in'
     | '/sign-up'
     | '/_app/aml'
@@ -296,11 +308,11 @@ export interface FileRouteTypes {
     | '/_app/workflow'
     | '/_auth/client-only'
     | '/_auth/server'
+    | '/forms/$token'
     | '/sessions/$sessionid'
     | '/_app/analysis/$id'
     | '/_app/questionnaires/$id'
     | '/_app/verifications/$id'
-    | '/api/auth/$'
     | '/_app/questionnaires/'
     | '/_app/verifications/'
   fileRoutesById: FileRoutesById
@@ -309,19 +321,41 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SignInRoute: typeof SignInRoute
   SignUpRoute: typeof SignUpRoute
+  FormsTokenRoute: typeof FormsTokenRoute
   SessionsSessionidRoute: typeof SessionsSessionidRoute
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sign-up': {
-      id: '/sign-up'
-      path: '/sign-up'
-      fullPath: '/sign-up'
-      preLoaderRoute: typeof SignUpRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sign-in': {
@@ -331,102 +365,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignInRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_auth': {
-      id: '/_auth'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof AuthRouteImport
+    '/sign-up': {
+      id: '/sign-up'
+      path: '/sign-up'
+      fullPath: '/sign-up'
+      preLoaderRoute: typeof SignUpRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app': {
-      id: '/_app'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sessions/$sessionid': {
-      id: '/sessions/$sessionid'
-      path: '/sessions/$sessionid'
-      fullPath: '/sessions/$sessionid'
-      preLoaderRoute: typeof SessionsSessionidRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_auth/server': {
-      id: '/_auth/server'
-      path: '/server'
-      fullPath: '/server'
-      preLoaderRoute: typeof AuthServerRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_auth/client-only': {
-      id: '/_auth/client-only'
-      path: '/client-only'
-      fullPath: '/client-only'
-      preLoaderRoute: typeof AuthClientOnlyRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_app/workflow': {
-      id: '/_app/workflow'
-      path: '/workflow'
-      fullPath: '/workflow'
-      preLoaderRoute: typeof AppWorkflowRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/settings': {
-      id: '/_app/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AppSettingsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/documents': {
-      id: '/_app/documents'
-      path: '/documents'
-      fullPath: '/documents'
-      preLoaderRoute: typeof AppDocumentsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/dashboard': {
-      id: '/_app/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AppDashboardRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/customization': {
-      id: '/_app/customization'
-      path: '/customization'
-      fullPath: '/customization'
-      preLoaderRoute: typeof AppCustomizationRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/blocklist': {
-      id: '/_app/blocklist'
-      path: '/blocklist'
-      fullPath: '/blocklist'
-      preLoaderRoute: typeof AppBlocklistRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/billing': {
-      id: '/_app/billing'
-      path: '/billing'
-      fullPath: '/billing'
-      preLoaderRoute: typeof AppBillingRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/backgroundsearch': {
-      id: '/_app/backgroundsearch'
-      path: '/backgroundsearch'
-      fullPath: '/backgroundsearch'
-      preLoaderRoute: typeof AppBackgroundsearchRouteImport
+    '/_app/aml': {
+      id: '/_app/aml'
+      path: '/aml'
+      fullPath: '/aml'
+      preLoaderRoute: typeof AppAmlRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/analytics': {
@@ -436,39 +386,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAnalyticsRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/aml': {
-      id: '/_app/aml'
-      path: '/aml'
-      fullPath: '/aml'
-      preLoaderRoute: typeof AppAmlRouteImport
+    '/_app/backgroundsearch': {
+      id: '/_app/backgroundsearch'
+      path: '/backgroundsearch'
+      fullPath: '/backgroundsearch'
+      preLoaderRoute: typeof AppBackgroundsearchRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/verifications/': {
-      id: '/_app/verifications/'
-      path: '/verifications'
-      fullPath: '/verifications'
-      preLoaderRoute: typeof AppVerificationsIndexRouteImport
+    '/_app/billing': {
+      id: '/_app/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof AppBillingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/blocklist': {
+      id: '/_app/blocklist'
+      path: '/blocklist'
+      fullPath: '/blocklist'
+      preLoaderRoute: typeof AppBlocklistRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/customization': {
+      id: '/_app/customization'
+      path: '/customization'
+      fullPath: '/customization'
+      preLoaderRoute: typeof AppCustomizationRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/dashboard': {
+      id: '/_app/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/documents': {
+      id: '/_app/documents'
+      path: '/documents'
+      fullPath: '/documents'
+      preLoaderRoute: typeof AppDocumentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings': {
+      id: '/_app/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/workflow': {
+      id: '/_app/workflow'
+      path: '/workflow'
+      fullPath: '/workflow'
+      preLoaderRoute: typeof AppWorkflowRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_auth/client-only': {
+      id: '/_auth/client-only'
+      path: '/client-only'
+      fullPath: '/client-only'
+      preLoaderRoute: typeof AuthClientOnlyRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/server': {
+      id: '/_auth/server'
+      path: '/server'
+      fullPath: '/server'
+      preLoaderRoute: typeof AuthServerRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/forms/$token': {
+      id: '/forms/$token'
+      path: '/forms/$token'
+      fullPath: '/forms/$token'
+      preLoaderRoute: typeof FormsTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sessions/$sessionid': {
+      id: '/sessions/$sessionid'
+      path: '/sessions/$sessionid'
+      fullPath: '/sessions/$sessionid'
+      preLoaderRoute: typeof SessionsSessionidRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/analysis/$id': {
+      id: '/_app/analysis/$id'
+      path: '/analysis/$id'
+      fullPath: '/analysis/$id'
+      preLoaderRoute: typeof AppAnalysisIdRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/questionnaires/': {
       id: '/_app/questionnaires/'
       path: '/questionnaires'
-      fullPath: '/questionnaires'
+      fullPath: '/questionnaires/'
       preLoaderRoute: typeof AppQuestionnairesIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_app/verifications/$id': {
-      id: '/_app/verifications/$id'
-      path: '/verifications/$id'
-      fullPath: '/verifications/$id'
-      preLoaderRoute: typeof AppVerificationsIdRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/questionnaires/$id': {
@@ -478,11 +491,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppQuestionnairesIdRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/analysis/$id': {
-      id: '/_app/analysis/$id'
-      path: '/analysis/$id'
-      fullPath: '/analysis/$id'
-      preLoaderRoute: typeof AppAnalysisIdRouteImport
+    '/_app/verifications/': {
+      id: '/_app/verifications/'
+      path: '/verifications'
+      fullPath: '/verifications/'
+      preLoaderRoute: typeof AppVerificationsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/verifications/$id': {
+      id: '/_app/verifications/$id'
+      path: '/verifications/$id'
+      fullPath: '/verifications/$id'
+      preLoaderRoute: typeof AppVerificationsIdRouteImport
       parentRoute: typeof AppRoute
     }
   }
@@ -542,20 +562,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
+  ResetPasswordRoute: ResetPasswordRoute,
   SignInRoute: SignInRoute,
   SignUpRoute: SignUpRoute,
+  FormsTokenRoute: FormsTokenRoute,
   SessionsSessionidRoute: SessionsSessionidRoute,
-  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

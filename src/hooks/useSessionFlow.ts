@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { useMutation, useQuery } from "convex/react";
-import { api } from "convex/_generated/api";
+import { useMutation, useQuery } from "~/lib/api-client";
+import { api } from "@open-kyc/contracts";
 import useSingleFlight from "./useSingleFlight";
-import type { Id } from "convex/_generated/dataModel";
+import type { Id } from "@open-kyc/contracts";
 import type { flowStates } from "~/components/session";
 
 export function useSessionFlow(sessionId: Id<"sessions">) {

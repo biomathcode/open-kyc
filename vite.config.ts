@@ -1,26 +1,6 @@
-import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import { defineConfig } from 'vite'
+import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import tsConfigPaths from 'vite-tsconfig-paths'
 import tailwindcss from '@tailwindcss/vite'
-import viteReact from '@vitejs/plugin-react'
-import netlify from '@netlify/vite-plugin-tanstack-start'
-// import { cloudflare } from '@cloudflare/vite-plugin'
-
-
-
-export default defineConfig({
-  server: {
-    port: 3000,
-  },
-  plugins: [
-    tailwindcss(),
-    tsConfigPaths({
-      projects: ['./tsconfig.json'],
-    }),
-    tanstackStart(),
-    netlify(),
-    // cloudflare({ viteEnvironment: { name: 'ssr' } }),
-
-    viteReact(),
-  ],
-})
+import react from '@vitejs/plugin-react'
+export default defineConfig({server:{host:'0.0.0.0',port:3000,proxy:{'/api':'http://localhost:3001'}},plugins:[tanstackRouter({target:'react',autoCodeSplitting:true}),tailwindcss(),tsConfigPaths(),react()],build:{outDir:'build'}})
